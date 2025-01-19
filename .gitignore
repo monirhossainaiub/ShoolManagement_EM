@@ -1,0 +1,43 @@
+# Node.js / TypeScript
+node_modules/
+dist/
+build/
+*.log
+*.tsbuildinfo
+*.tgz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+*.env
+.pnpm-debug.log
+.idea/
+.vscode/
+.DS_Store
+
+# Sequelize
+sequelize-cli-config.js
+sequelize-cli-config.ts
+database.sqlite
+db.sqlite
+*.sqlite
+*.json
+
+# Angular
+# Angular build
+.angular/
+# Temporary files
+tmp/
+# IDE and OS-specific files
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+*.bak
+*.orig
+
+# Optional: If you are using Docker
+docker-compose.override.yml
+docker-compose.yml
+Dockerfile

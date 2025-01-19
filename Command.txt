@@ -1,0 +1,42 @@
+Issues: 
+dotnet dev-certs https --trust
+
+
+ng new babyshop --no-standalone --routing
+
+ng generate module features/countries --route countries --module app.module
+
+ng generate module orders --route orders --module app.module (another example)
+
+
+ng generate component  --module=admin/admin.module --spec=false --standalone=false
+
+ng generate component attributeValues --module=attributes
+
+ng generate component classSections --module=classes
+
+ng generate component table-parent-collapse --module=shared
+
+ng generate module products --route products --module app.module
+
+ng generate module groups --route groups --module app.module
+
+ng generate module shifts --route shifts --module app.module
+
+ng generate component classShifts --module=classes
+ng generate component classShiftDialogs --module=classes
+
+ng generate component productAttributeValues --module=products
+
+ng g s alert/alert
+
+ng g c alert/alert --module=shared
+
+
+note: suggestion: need to move loader componet from sharedmodule to app module and. remove shared module from the app module.
+
+tomorrow work: 
+1. previusValue
+currentValue, in the update form, according to this, update button will be enabled/disabled
+2. also do stable the attribute, and attribute values.
+3. proper error message for delete item. it should be this item cannot be deleted. (id will be removed from the message)

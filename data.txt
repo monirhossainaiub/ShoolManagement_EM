@@ -1,0 +1,28 @@
+{
+  "firstName": "Khdiza",
+  "lastName": "Akter",
+  "mobileNumber": "0132548754",
+  "dateOfBirth": "2020-09-25T07:13:55.988Z",
+  "bloodType": 2,
+  "gender": 1,
+  "guardians": [
+    {
+      "guardian": {
+        "firstName": "Jaber",
+        "lastName": "Hossain",
+        "phoneNumber": "01646122912",
+        "email": "jbh@gmail.com"
+      },
+      "relationId": "33B8E0D1-4E84-48D4-3446-08DCC9CFD4DE"
+    },
+    {
+      "guardian": {
+        "firstName": "Sakila",
+        "lastName": "Akter",
+        "phoneNumber": "01646122913",
+        "email": "ska@gmail.com"
+      },
+      "relationId": "C34604C7-5BDD-4105-3447-08DCC9CFD4DE"
+    }
+  ]
+}
