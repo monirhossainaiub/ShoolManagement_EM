@@ -21,7 +21,7 @@ ng generate module products --route products --module app.module
 
 ng generate module groups --route groups --module app.module
 
-ng generate module shifts --route shifts --module app.module
+ng generate module paymentMethods--route paymentMethods --module app.module
 
 ng generate component classShifts --module=classes
 ng generate component classShiftDialogs --module=classes
@@ -32,6 +32,8 @@ ng g s alert/alert
 
 ng g c alert/alert --module=shared
 
+ng generate module incomeHeads --route incomeHeads --module app.module
+ng generate module expenseHeads --route expenseHeads --module app.module
 
 note: suggestion: need to move loader componet from sharedmodule to app module and. remove shared module from the app module.
 

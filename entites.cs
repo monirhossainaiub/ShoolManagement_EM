@@ -227,15 +227,19 @@ public enum Blood
     public class IncomeHead : Entity
     {
         [Required]
+        public string Name { get; set; }
         [StringLength(256)]
         public string Description { get; set; }
+        public bool Active { get; set; }
     }
 
     public class ExpenseHead : Entity
     {
         [Required]
+        public string Name { get; set; }
         [StringLength(256)]
         public string Description { get; set; }
+        public bool Active { get; set; }
     }
 
     public class Income : Entity
