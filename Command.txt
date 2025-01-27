@@ -35,6 +35,8 @@ ng g c alert/alert --module=shared
 ng generate module incomeHeads --route incomeHeads --module app.module
 ng generate module expenseHeads --route expenseHeads --module app.module
 
+ng generate module expenses --route expenses --module app.module
+
 note: suggestion: need to move loader componet from sharedmodule to app module and. remove shared module from the app module.
 
 tomorrow work: 
