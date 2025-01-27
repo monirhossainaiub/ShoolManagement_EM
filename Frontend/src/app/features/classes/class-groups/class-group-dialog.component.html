@@ -1,0 +1,38 @@
+<h1 mat-dialog-title>Assign Groups to Class</h1>
+<div mat-dialog-content>
+  <form [formGroup]="form">
+    <div class="form-group">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Class</mat-label>
+        <mat-select
+          formControlName="classId"
+          (selectionChange)="onClassChange($event)"
+        >
+          <mat-option value="" disabled>Select Class</mat-option>
+          <mat-option *ngFor="let classItem of data.classes" [value]="classItem.id">
+            {{ classItem.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="form-group">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Groups</mat-label>
+        <mat-select
+          formControlName="groupId"
+          [multiple]="true"
+          [disabled]="!selectedClassId"
+          (selectionChange)="onGroupChange()"
+        >
+          <mat-option *ngFor="let group of data.groups" [value]="group.id">
+            {{ group.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </form>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button color="primary" (click)="onSave()" [disabled]="isSaveDisabled()">Save</button>
+</div>

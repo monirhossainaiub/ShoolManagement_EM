@@ -1,0 +1,71 @@
+<h1 mat-dialog-title>{{ data.entityName }}</h1>
+<div mat-dialog-content>
+  <form [formGroup]="data.form" class="full-width-form">
+    <div *ngFor="let field of data.fields">
+      
+      <!-- Hidden input for ID -->
+      <input *ngIf="field.type === 'hidden'" [formControlName]="field.name" type="hidden" />
+      
+      <!-- General form field wrapper for non-hidden fields -->
+      <mat-form-field *ngIf="field.type !== 'hidden' && field.type !== 'checkbox' && field.type !== 'radio' && field.type !== 'slider' && field.type !== 'file'" class="full-width">
+        <mat-label>{{ field.label }}</mat-label>
+        <!-- <mat-label>{{ field.label }} <span *ngIf="field.validators?.includes(Validators.required)" class="required">*</span></mat-label> -->
+
+        <!-- Text input -->
+        <input *ngIf="field.type === 'text'" matInput [formControlName]="field.name" />
+
+        <!-- Textarea input -->
+        <textarea *ngIf="field.type === 'textarea'" matInput [formControlName]="field.name"></textarea>
+
+        <!-- Number input -->
+        <input *ngIf="field.type === 'number'" matInput type="number" [formControlName]="field.name" />
+       
+        <input *ngIf="field.type === 'date'" matInput [matDatepicker]="picker" [formControlName]="field.name" />
+        <mat-datepicker-toggle *ngIf="field.type === 'date'" matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker  #picker></mat-datepicker>
+        
+        <!-- Time input -->
+        <input *ngIf="field.type === 'time'" type="time" [formControlName]="field.name" />
+
+        <!-- Dropdown (select input) -->
+        <mat-select *ngIf="field.type === 'select'" [formControlName]="field.name">
+          <mat-option *ngFor="let option of field.options" [value]="option.id">{{ option.name }}</mat-option>
+        </mat-select>
+
+        <!-- File input (displayed as a placeholder) -->
+        <input *ngIf="field.type === 'file'" type="file" (change)="onFileChange($event, field.name)" />
+      </mat-form-field>
+
+      <!-- Checkbox input (not wrapped in mat-form-field) -->
+      <mat-checkbox *ngIf="field.type === 'checkbox'" [formControlName]="field.name">
+        {{ field.label }}
+      </mat-checkbox>
+
+      <!-- Radio button group (not wrapped in mat-form-field) -->
+      <div *ngIf="field.type === 'radio'">
+        <label>{{ field.label }}</label>
+        <mat-radio-group [formControlName]="field.name">
+          <mat-radio-button *ngFor="let option of field.options" [value]="option.value">
+            {{ option.label }}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <!-- Slider input -->
+      <mat-slider *ngIf="field.type === 'slider'" [formControlName]="field.name" [min]="field.min" [max]="field.max" [step]="field.step"></mat-slider>
+
+      <!-- Validation error message -->
+      <mat-error *ngIf="isControlInvalid(field.name)">
+        <!-- {{  field.label }} is required -->
+        {{ getErrorMessage (field.name, field.errorMessages) }}
+      </mat-error>
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button color="primary" (click)="onSave()" [disabled]="data.form.invalid || !data.form.dirty || isUpdateDisabled()">
+    {{ isEditMode() ? 'Update' : 'Save' }}
+  </button>
+</div>

@@ -1,0 +1,73 @@
+<form>
+    <div class="mb-3 row d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center col-auto">
+        <label for="table-complete-search" class="col-form-label me-2">{{ searchPlaceholder }}</label>
+        <input
+          id="table-complete-search"
+          type="text"
+          class="form-control"
+          [(ngModel)]="searchTerm"
+        />
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-primary" (click)="onAdd()">
+          <mat-icon>add_circle</mat-icon> {{ addButtonTitle }}
+        </button>
+      </div>
+    </div>
+  
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th
+            *ngFor="let column of columns"
+            (click)="column.sortable ? onSort(column.key) : null"
+            [class.sortable]="column.sortable"
+          >
+            {{ column.label }}
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of paginatedData">
+          <td *ngFor="let column of columns">
+            <ngb-highlight [result]="item[column.key]" [term]="searchTerm"></ngb-highlight>
+          </td>
+          <td>
+            <mat-icon class="action-icon" (click)="onEdit(item)">edit</mat-icon>
+            <mat-icon class="action-icon" (click)="onDelete(item)">delete</mat-icon>
+          </td>
+        </tr>
+        <tr *ngIf="paginatedData.length === 0">
+          <td [attr.colspan]="columns.length + 1" style="text-align: center">
+            No data available
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <div class="d-flex justify-content-between p-2">
+      <ngb-pagination
+        *ngIf="filteredData.length > 0"
+        [collectionSize]="filteredData.length"
+        [(page)]="page"
+        [pageSize]="pageSize"
+        [maxSize]="5"
+        [rotate]="true"
+        [ellipses]="false"
+        [boundaryLinks]="true"
+        (pageChange)="onPageChange($event)"
+      ></ngb-pagination>
+  
+      <select
+        *ngIf="filteredData.length > 0"
+        class="form-select"
+        [(ngModel)]="pageSize"
+        (change)="updateTable()"
+      >
+        <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+      </select>
+    </div>
+  </form>
+  

@@ -1,0 +1,12 @@
+<app-header-section></app-header-section>
+<app-sidebar-section></app-sidebar-section>
+
+<div id="mainWrap" class="mainWrap" [class.mainWrapCollapse]="isNavbarCollapsed">
+  <div class="main-content">
+    <div class="">
+      <app-alert></app-alert>
+      <app-loader></app-loader>
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

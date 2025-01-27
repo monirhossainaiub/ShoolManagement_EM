@@ -1,0 +1,162 @@
+<!-- Start Vertical Navigation -->
+<div id="vnav" class="vnav" [class.vnav-collapse]="isNavbarCollapsed" #toggleMenu>
+
+    <div id="menuHomePage" class="vnav-items" [ngClass]="{'active' : isMenuActive[0]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="onSelectMenu('/')" (click)="onToggleActiveMenu(0)">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 17V11H12V17H17V9H20L10 0L0 9H3V17H8Z" fill="" />
+                </svg>
+            </span>
+            <h3>Home Page</h3>
+        </div>
+    </div>
+    <div id="menuCategory" class="vnav-items" [ngClass]="{'active': isMenuActive[1]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="onSelectMenu('/categories')" (click)="onToggleActiveMenu(1)">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 0L2 24H22L12 0Z" fill="" />
+                </svg>
+            </span>
+            <h3>Categories</h3>
+        </div>
+    </div>
+    
+    <div id="menuAppstorePage" class="vnav-items" [ngClass]="{'active' : isMenuActive[1]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="onSelectMenu('/app-store')" (click)="onToggleActiveMenu(1)">
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M3 13H11V3H3V13ZM3 21H11V15H3V21ZM13 21H21V11H13V21ZM13 3V9H21V3H13Z" fill="#C4C4CD" />
+                </svg>
+            </span>
+            <h3>Appstore</h3>
+        </div>
+    </div>
+    <div id="menuProjects" class="vnav-items" [ngClass]="{'active' : isMenuActive[2]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="onSelectMenu('/project')" (click)="onToggleActiveMenu(2)">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M20 13H4C3.45 13 3 13.45 3 14V20C3 20.55 3.45 21 4 21H20C20.55 21 21 20.55 21 20V14C21 13.45 20.55 13 20 13ZM7 19C5.9 19 5 18.1 5 17C5 15.9 5.9 15 7 15C8.1 15 9 15.9 9 17C9 18.1 8.1 19 7 19ZM20 3H4C3.45 3 3 3.45 3 4V10C3 10.55 3.45 11 4 11H20C20.55 11 21 10.55 21 10V4C21 3.45 20.55 3 20 3ZM7 9C5.9 9 5 8.1 5 7C5 5.9 5.9 5 7 5C8.1 5 9 5.9 9 7C9 8.1 8.1 9 7 9Z"
+                        fill="#C4C4CD" />
+                </svg>
+            </span>
+            <h3>Projects</h3>
+        </div>
+    </div>
+    <div id="menuRBAC" class="vnav-items" [ngClass]="{'active' : isMenuActive[3]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="onSelectMenu('/setup/security/role')" (click)="onToggleActiveMenu(3)">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M16.5 12C17.88 12 18.99 10.88 18.99 9.5C18.99 8.12 17.88 7 16.5 7C15.12 7 14 8.12 14 9.5C14 10.88 15.12 12 16.5 12ZM9 11C10.66 11 11.99 9.66 11.99 8C11.99 6.34 10.66 5 9 5C7.34 5 6 6.34 6 8C6 9.66 7.34 11 9 11ZM16.5 14C14.67 14 11 14.92 11 16.75V19H22V16.75C22 14.92 18.33 14 16.5 14ZM9 13C6.67 13 2 14.17 2 16.5V19H9V16.75C9 15.9 9.33 14.41 11.37 13.28C10.5 13.1 9.66 13 9 13Z"
+                        fill="#C4C4CD" />
+                </svg>
+            </span>
+            <h3>RBAC</h3>
+        </div>
+    </div>
+    <div id="menuRequests" class="vnav-items" [ngClass]="{'active' : isMenuActive[4]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="onSelectMenu('/request')">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M20 2H4C2.9 2 2.01 2.9 2.01 4L2 22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM18 14H6V12H18V14ZM18 11H6V9H18V11ZM18 8H6V6H18V8Z"
+                        fill="#C4C4CD" />
+                </svg>
+            </span>
+            <h3>Requests</h3>
+        </div>
+    </div>
+    <div id="menuSettings" class="vnav-items" [ngClass]="{'active' : isMenuActive[6]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="onToggleActiveMenu(6)">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M12.4997 8.4998C10.5697 8.4998 8.99957 10.0699 8.99957 11.9999C8.99957 13.9299 10.5697 15.5 12.4997 15.5C14.4296 15.5 15.9998 13.9299 15.9998 11.9999C15.9998 10.0699 14.4296 8.4998 12.4997 8.4998ZM14.5004 21.9998H10.4999C10.2504 21.9998 10.0399 21.8195 10.0103 21.5804L9.62957 18.9299C9.0354 18.6859 8.46683 18.3559 7.94027 17.9498L5.44997 18.9497C5.39472 18.9699 5.3362 18.9801 5.27603 18.9801C5.09161 18.9801 4.92445 18.8843 4.83977 18.7301L2.83997 15.2696C2.71967 15.0489 2.77002 14.7798 2.95967 14.6297L5.07017 12.98C5.02216 12.6002 4.99997 12.2885 4.99997 11.9999C4.99997 11.7101 5.02228 11.3987 5.07017 11.0198L2.95967 9.3701C2.76324 9.21463 2.7129 8.94552 2.83997 8.7302L4.83977 5.2697C4.92587 5.11292 5.08987 5.01552 5.26777 5.01552C5.32993 5.01552 5.39123 5.02715 5.44997 5.0501L7.94027 6.05C8.5077 5.62418 9.06059 5.30355 9.62957 5.0699L10.0103 2.4203C10.0399 2.1807 10.2504 2 10.4999 2H14.5004C14.7499 2 14.9603 2.18069 14.99 2.4203L15.3698 5.0699C15.9597 5.31179 16.5286 5.6418 17.06 6.05L19.5503 5.0501C19.6055 5.02994 19.664 5.01973 19.7242 5.01973C19.9087 5.01973 20.0755 5.11551 20.1596 5.2697L22.1603 8.7302C22.2804 8.9506 22.2297 9.21971 22.0397 9.3701L19.9301 11.0198C19.965 11.3022 20.0003 11.6404 20.0003 11.9999C20.0003 12.363 19.9648 12.6991 19.9301 12.98L22.0397 14.6297C22.2297 14.7801 22.2804 15.0492 22.1603 15.2696L20.1596 18.7301C20.0741 18.8869 19.9103 18.9843 19.7321 18.9843C19.67 18.9843 19.6088 18.9727 19.5503 18.9497L17.06 17.9498C16.493 18.3755 15.9398 18.6962 15.3698 18.9299L14.99 21.5804C14.9603 21.8195 14.7498 21.9998 14.5004 21.9998Z"
+                        fill="" />
+                </svg>
+            </span>
+            <h3>Settings</h3>
+            <i class="right-arrow">
+                <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M9.09 16.34L13.67 11.75L9.09 7.16L10.5 5.75L16.5 11.75L10.5 17.75L9.09 16.34Z" fill="" />
+                </svg>
+            </i>
+            <i class="down-arrow">
+                <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M7.91 8.59009L12.5 13.1701L17.09 8.59009L18.5 10.0001L12.5 16.0001L6.5 10.0001L7.91 8.59009Z"
+                        fill="" />
+                </svg>
+            </i>
+        </div>
+        <ul class="vnav-item-sub">
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/countries')">Countries</a>
+            </li>
+            <!-- Lists from setup -->
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/classes')">Classes</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/groups')">Groups</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/classes/class-groups')">Class-Groups</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/sections')">Sections</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/classes/class-sections')">Class-Sections</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/shifts')">Shifts</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/classes/class-shifts')">Class-Shifts</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/payment-methods')">Payment Methods</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/income-heads')">Income Head</a>
+            </li>
+            
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/expense-heads')">Expense Head</a>
+            </li>
+            <li routerLinkActive="active">
+                <a (click)="onSelectMenu('/expenses')">Expenses</a>
+            </li>
+        </ul>
+    </div>
+    <div id="menuDataPrivacy" class="vnav-items" [ngClass]="{'active' : isMenuActive[7]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="navigateToPrivacyAgreementInfo()" (click)="onToggleActiveMenu(7)">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1ZM12 11.99H19C18.47 16.11 15.72 19.78 12 20.93V12H5V6.3L12 3.19V11.99Z"
+                        fill="#C4C4CD" />
+                </svg>
+            </span>
+            <h3>Data Privacy</h3>
+        </div>
+    </div>
+    <div id="menuAbout" class="vnav-items" [ngClass]="{'active' : isMenuActive[8]}" routerLinkActive="active">
+        <div class="vnav-item" (click)="navigateToAboutApp()" (click)="onToggleActiveMenu(8)"
+            (click)="onVNavCollapsable()">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M11 17H13V11H11V17ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM11 9H13V7H11V9Z"
+                        fill="#C4C4CD" />
+                </svg>
+            </span>
+            <h3>About</h3>
+        </div>
+    </div>
+</div>

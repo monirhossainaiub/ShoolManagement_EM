@@ -1,0 +1,22 @@
+.mat-mdc-dialog-actions {
+    display: block;
+}
+
+.full-width-form {
+    width: 100%; // Form matches the dialog width
+}
+
+mat-form-field {
+    width: 100%; // Each form field spans the full width of its container
+}
+
+mat-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; // Add space between fields
+}
+
+mat-dialog-actions {
+    justify-content: flex-end; // Align buttons to the right
+    padding: 8px 0; // Add space around actions
+}

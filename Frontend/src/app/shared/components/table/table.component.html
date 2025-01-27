@@ -1,0 +1,87 @@
+<div class="table-header-container">
+    <h2>{{ tableTitle }}</h2>
+  </div>
+<form>
+    <div class="mb-3 row d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center col-auto">
+            <label for="table-complete-search" class="col-form-label me-2">Search:</label>
+            <input id="table-complete-search" type="text" class="form-control" name="searchTerm"
+                   [(ngModel)]="searchTerm" (input)="updateTable()" />
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary d-flex align-items-center" 
+                    (click)="addNewItem()"
+                    title="{{ addEntityTitle }}"
+                    type="button">
+                <mat-icon>add_circle</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th scope="col" style="width: 80px;">#</th>
+                <th *ngFor="let col of columns" scope="col" (click)="sortColumn(col)" [ngStyle]="{'width': col.width}" style="cursor: pointer;">
+                    {{ col.header }}
+                    <span *ngIf="sortBy === col.field">
+                        <i [ngClass]="{
+                            'fa fa-arrow-up': sortDirection === 'asc',
+                            'fa fa-arrow-down': sortDirection === 'desc'
+                        }"></i>
+                    </span>
+                </th>
+                <th scope="col" style="width: 50px;">Actions</th> 
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of paginatedData; let i = index">
+                <th scope="row">{{ (page - 1) * pageSize + i + 1 }}</th>
+                  <td *ngFor="let col of columns" [ngStyle]="{'width': col.width}">
+                    <!-- Check if the column is a checkbox field -->
+                    <ng-container *ngIf="col.type === 'checkbox'; else timeOrDefault">
+                      <mat-checkbox [checked]="item[col.field]" disabled></mat-checkbox>
+                    </ng-container>
+                  
+                    <!-- Render time field with formatTime if it's a time field -->
+                    <ng-template #timeOrDefault>
+                      <ng-container *ngIf="isTimeField(col.field); else defaultCell">
+                        {{ formatTime(item[col.field]) }}
+                      </ng-container>
+                      <ng-template #defaultCell>
+                        <ngb-highlight [result]="item[col.field]" [term]="searchTerm"></ngb-highlight>
+                      </ng-template>
+                    </ng-template>
+                  </td>                  
+                <td>
+                    <mat-icon class="action-icon" (click)="editItem(item)">edit</mat-icon>
+                    <mat-icon class="action-icon" (click)="deleteItem(item)">delete</mat-icon>
+                </td>
+            </tr>
+            <tr *ngIf="paginatedData.length === 0">
+                <td [attr.colspan]="columns.length + 2" style="text-align: center">No data available</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between p-2">
+        <ngb-pagination *ngIf="paginatedData.length > 0"
+            [collectionSize]="filteredData.length" 
+            [(page)]="page" 
+            [pageSize]="pageSize"
+            [maxSize]="5" 
+            [rotate]="true" 
+            [ellipses]="false" 
+            [boundaryLinks]="true"
+            (pageChange)="onPageChange($event)">
+        </ngb-pagination>
+
+        <select *ngIf="paginatedData.length > 0" class="form-select" style="width: auto" name="pageSize" [(ngModel)]="pageSize" (change)="updateTable()">
+            <option [ngValue]="2">2</option>
+            <option [ngValue]="4">4</option>
+            <option [ngValue]="6">6</option>
+            <option [ngValue]="10">10</option>
+            <option [ngValue]="20">20</option>
+        </select>
+    </div>
+</form>

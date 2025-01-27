@@ -1,0 +1,9 @@
+<app-table 
+[columns]="columns" 
+[data]="classes" 
+[entityName]="entityName" 
+[tableTitle]="title" 
+(newItemEvent)="addNewItem()" 
+(editItemEvent)="editItem($event)" 
+(deleteItemEvent)="deleteItem($event)" >
+</app-table>
