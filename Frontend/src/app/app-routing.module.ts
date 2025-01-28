@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'countries', loadChildren: () => import('./features/countries/countries.module').then(m => m.CountriesModule) }, 
   { path: 'groups', loadChildren: () => import('./features/groups/groups.module').then(m => m.GroupsModule) }, 
   { path: 'classes', loadChildren: () => import('./features/classes/classes.module').then(m => m.ClassesModule) }, 
