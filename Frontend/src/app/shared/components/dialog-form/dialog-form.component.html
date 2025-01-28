@@ -176,7 +176,7 @@
             <small *ngIf="form.get(field.name)?.errors?.['min']">{{ field.errorMessages?.min }}</small>
             <small *ngIf="form.get(field.name)?.errors?.['max']">{{ field.errorMessages?.max }}</small> -->
             <small *ngIf="getObjectKeys(form.get(field.name)?.errors || {}).length > 0 ">
-              {{ getDefaultErrorMessage(field.name, form.get(field.name)) }}
+              {{ getDefaultErrorMessage(field, form.get(field.name)) }}
             </small>
           </mat-error>
         </mat-form-field>
@@ -189,7 +189,7 @@
           <mat-error *ngIf="isControlInvalid(field.name)">
             <!-- <small *ngIf="form.get(field.name)?.errors?.['required']">{{ field.errorMessages?.required }}</small> -->
             <small *ngIf="getObjectKeys(form.get(field.name)?.errors || {}).length > 0 ">
-              {{ getDefaultErrorMessage(field.name, form.get(field.name)) }}
+              {{ getDefaultErrorMessage(field, form.get(field.name)) }}
             </small>
           </mat-error>
         </mat-form-field>
@@ -202,7 +202,7 @@
           <mat-error *ngIf="isControlInvalid(field.name)">
             <!-- <small *ngIf="form.get(field.name)?.errors?.['required']">{{ field.errorMessages?.required }}</small> -->
             <small *ngIf="getObjectKeys(form.get(field.name)?.errors || {}).length > 0 ">
-              {{ getDefaultErrorMessage(field.name, form.get(field.name)) }}
+              {{ getDefaultErrorMessage(field, form.get(field.name)) }}
             </small>
           </mat-error>
         </mat-form-field>
@@ -216,7 +216,7 @@
           <mat-error *ngIf="isControlInvalid(field.name)">
             <!-- <small *ngIf="form.get(field.name)?.errors?.['required']">{{ field.errorMessages?.required }}</small> -->
             <small *ngIf="getObjectKeys(form.get(field.name)?.errors || {}).length > 0 ">
-              {{ getDefaultErrorMessage(field.name, form.get(field.name)) }}
+              {{ getDefaultErrorMessage(field, form.get(field.name)) }}
             </small>
           </mat-error>
         </mat-form-field>
@@ -227,7 +227,7 @@
           <mat-error *ngIf="isControlInvalid(field.name)">
             <!-- <small *ngIf="form.get(field.name)?.errors?.['required']">{{ field.errorMessages?.required }}</small> -->
             <small *ngIf="getObjectKeys(form.get(field.name)?.errors || {}).length > 0 ">
-              {{ getDefaultErrorMessage(field.name, form.get(field.name)) }}
+              {{ getDefaultErrorMessage(field, form.get(field.name)) }}
             </small>
           </mat-error>
         </mat-form-field>
@@ -244,7 +244,7 @@
           <mat-error *ngIf="isControlInvalid(field.name)">
             <!-- <small *ngIf="form.get(field.name)?.errors?.['required']">{{ field.errorMessages?.required }}</small> -->
             <small *ngIf="getObjectKeys(form.get(field.name)?.errors || {}).length > 0 ">
-              {{ getDefaultErrorMessage(field.name, form.get(field.name)) }}
+              {{ getDefaultErrorMessage(field, form.get(field.name)) }}
             </small>
           </mat-error>
         </div>
