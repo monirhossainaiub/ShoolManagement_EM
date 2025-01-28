@@ -47,6 +47,54 @@ export class ExpensesComponent implements OnInit {
     this.expenseForm = this.fb.group({});
   }
 
+  // generateFormFields() {
+  //   this.expenseFields = [
+  //     { name: 'id', label: 'ID', type: 'hidden' },
+  //     {
+  //       name: 'name',
+  //       label: 'Name',
+  //       type: 'text',
+  //       validators: [Validators.required],
+  //     },
+  //     {
+  //       name: 'amount',
+  //       label: 'Amount',
+  //       type: 'number',
+  //       validators: [Validators.required, Validators.min(0.01)],
+  //       errorMessages: { required: 'Amount is required', min: 'Amount must be greater than 0' },
+  //     },
+  //     {
+  //       name: 'date',
+  //       label: 'Date',
+  //       type: 'date',
+  //       validators: [Validators.required],
+  //       errorMessages: { required: 'Date is required' },
+  //     },
+  //     {
+  //       name: 'headId',
+  //       label: 'Expense Head',
+  //       type: 'select',
+  //       options: this.expenseHeads,
+  //       validators: [Validators.required],
+  //       errorMessages: { required: 'Expense Head is required' },
+  //     },
+  //     {
+  //       name: 'paymentMethodId',
+  //       label: 'Payment Method',
+  //       type: 'select',
+  //       options: this.paymentMethods,
+  //       validators: [Validators.required],
+  //       errorMessages: { required: 'Payment Method is required' },
+  //     },
+  //     {
+  //       name: 'description',
+  //       label: 'Description',
+  //       type: 'textarea',
+  //       validators: [],
+  //     },
+  //   ];
+  // }
+
   generateFormFields() {
     this.expenseFields = [
       { name: 'id', label: 'ID', type: 'hidden' },
@@ -54,7 +102,8 @@ export class ExpensesComponent implements OnInit {
         name: 'name',
         label: 'Name',
         type: 'text',
-        validators: [Validators.required],
+        validators: [Validators.required, Validators.maxLength(50), Validators.minLength(3)],
+        errorMessages: { maxlength: 'Max length is 50 characters', minlength: 'Min length is 3 characters' },
       },
       {
         name: 'amount',
@@ -71,18 +120,21 @@ export class ExpensesComponent implements OnInit {
         errorMessages: { required: 'Date is required' },
       },
       {
-        name: 'headId',
-        label: 'Expense Head',
-        type: 'select',
-        options: this.expenseHeads,
+        name: 'time',
+        label: 'Time',
+        type: 'time',
         validators: [Validators.required],
-        errorMessages: { required: 'Expense Head is required' },
+        errorMessages: { required: 'Time is required' },
       },
       {
         name: 'paymentMethodId',
         label: 'Payment Method',
         type: 'select',
-        options: this.paymentMethods,
+        options: [
+          { id: '1', name: 'Credit Card' },
+          { id: '2', name: 'Cash' },
+          { id: '3', name: 'Bank Transfer' },
+        ],
         validators: [Validators.required],
         errorMessages: { required: 'Payment Method is required' },
       },
@@ -92,10 +144,55 @@ export class ExpensesComponent implements OnInit {
         type: 'textarea',
         validators: [],
       },
+      {
+        name: 'isRecurring',
+        label: 'Is Recurring',
+        type: 'checkbox',
+      },
+      {
+        name: 'category',
+        label: 'Category',
+        type: 'radio',
+        options: [
+          { id: 'food', name: 'Food' },
+          { id: 'transport', name: 'Transport' },
+          { id: 'entertainment', name: 'Entertainment' },
+        ],
+        validators: [Validators.required],
+        errorMessages: { required: 'Category is required' },
+      },
+      {
+        name: 'fileUpload',
+        label: 'Upload File',
+        type: 'file',
+        validators: [],
+      },
+      {
+        name: 'email',
+        label: 'Email',
+        type: 'text',
+        validators: [Validators.required, Validators.email],
+        errorMessages: { required: 'Email is required', email: 'Email is not valid' },
+      },
+      {
+        name: 'password',
+        label: 'Password',
+        type: 'text',
+        validators: [Validators.required, Validators.minLength(6)],
+        errorMessages: { required: 'Password is required', minlength: 'Password must be at least 6 characters long' },
+      },
+      {
+        name: 'dateTime',
+        label: 'Date & Time',
+        type: 'datetime',
+        validators: [Validators.required],
+        errorMessages: { required: 'Date & Time is required' },
+      },
     ];
   }
   
   ngOnInit(): void {
+    this.generateFormFields();
     this.loadInitialData();
   }
 
@@ -178,64 +275,76 @@ export class ExpensesComponent implements OnInit {
     this.deleteDialog(expense);
   }
 
-  openDialog(item: Expense) {
+  // openDialog(item: Expense) {
+  //   const dialogRef = this.dialog.open(DialogFormComponent, {
+  //     width: '600px',
+  //     height: '6500px',
+  //     disableClose: true,
+  //     data: {
+  //       entityName: 'Expense',
+  //       form: this.fb.group(
+  //         this.createFormControls({
+  //           ...item,
+  //         })
+  //       ),
+  //       fields: this.expenseFields,
+  //     },
+  //   });
+
+  //   dialogRef.afterClosed().subscribe((result: Expense) => {
+  //     if (result) {
+  //       if (!result.id) {
+  //         this.expenseService.add(result).subscribe({
+  //           next: (data: Expense) => {
+  //             this.expenses = [data, ...this.expenses];
+  //             this.alertService.showAlert(
+  //               'success',
+  //               `Record added succesfully`
+  //             );
+  //           },
+  //           error: (error: any) => {
+  //             this.alertService.showAlert('danger', error.error.errors?.[0]);
+  //           },
+  //         });
+  //       } else {
+  //         this.expenseService.update(result.id, result).subscribe({
+  //           next: (data: Expense) => {
+  //             const index = this.expenses.findIndex(
+  //               (category) => category.id === result.id
+  //             );
+  //             if (index !== -1) {
+  //               this.expenses = [
+  //                 ...this.expenses.slice(0, index),
+  //                 { ...data },
+  //                 ...this.expenses.slice(index + 1),
+  //               ];
+  //             }
+  //             this.alertService.showAlert(
+  //               'success',
+  //               `Record updated successfully`
+  //             );
+  //           },
+  //           error: (error: any) => {
+  //             this.alertService.showAlert('danger', error.error.errors?.[0]);
+  //           },
+  //         });
+  //       }
+  //     }
+  //   });
+  // }
+  openDialog(item: any) {
     const dialogRef = this.dialog.open(DialogFormComponent, {
       width: '600px',
-      height: '6500px',
+      height: '600px',
       disableClose: true,
       data: {
         entityName: 'Expense',
-        form: this.fb.group(
-          this.createFormControls({
-            ...item,
-          })
-        ),
+        form: this.fb.group(this.createFormControls(item)),
         fields: this.expenseFields,
       },
     });
-
-    dialogRef.afterClosed().subscribe((result: Expense) => {
-      if (result) {
-        if (!result.id) {
-          this.expenseService.add(result).subscribe({
-            next: (data: Expense) => {
-              this.expenses = [data, ...this.expenses];
-              this.alertService.showAlert(
-                'success',
-                `Record added succesfully`
-              );
-            },
-            error: (error: any) => {
-              this.alertService.showAlert('danger', error.error.errors?.[0]);
-            },
-          });
-        } else {
-          this.expenseService.update(result.id, result).subscribe({
-            next: (data: Expense) => {
-              const index = this.expenses.findIndex(
-                (category) => category.id === result.id
-              );
-              if (index !== -1) {
-                this.expenses = [
-                  ...this.expenses.slice(0, index),
-                  { ...data },
-                  ...this.expenses.slice(index + 1),
-                ];
-              }
-              this.alertService.showAlert(
-                'success',
-                `Record updated successfully`
-              );
-            },
-            error: (error: any) => {
-              this.alertService.showAlert('danger', error.error.errors?.[0]);
-            },
-          });
-        }
-      }
-    });
   }
-
+  
   deleteDialog(item: Expense): void {
     const dialogData: ConfirmationDialogData = {
       title: 'Delete Expense',
@@ -269,17 +378,28 @@ export class ExpensesComponent implements OnInit {
     });
   }
 
-  createFormControls(item?: Expense) {
-    const controls: Record<string, any> = {};
+  // createFormControls(item?: Expense) {
+  //   const controls: Record<string, any> = {};
 
+  //   this.expenseFields.forEach((field: any) => {
+  //     const fieldName = field.name as keyof Expense;
+  //     controls[fieldName] = [
+  //       item ? item[fieldName] : '',
+  //       field['validators'] || [], // Access 'validators' through an index signature
+  //     ];
+  //   });
+
+  //   return controls;
+  // }
+
+  createFormControls(item?: any) {
+    const controls: any = {};
     this.expenseFields.forEach((field: any) => {
-      const fieldName = field.name as keyof Expense;
-      controls[fieldName] = [
-        item ? item[fieldName] : '',
-        field['validators'] || [], // Access 'validators' through an index signature
+      controls[field.name] = [
+        item ? item[field.name] : '',
+        field.validators || [],
       ];
     });
-
     return controls;
   }
 }

@@ -25,6 +25,8 @@ import { DialogFormComponent } from './components/dialog-form/dialog-form.compon
 import {MatSliderModule} from '@angular/material/slider';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatTimepickerModule} from '@angular/material/timepicker';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { FlexLayoutModule } from '@ngbracket/ngx-layout';
 
 @NgModule({
   declarations: [
@@ -57,7 +59,9 @@ import {MatTimepickerModule} from '@angular/material/timepicker';
     MatNativeDateModule,
     MatSliderModule,
     MatDatepickerModule,
-    MatTimepickerModule
+    MatTimepickerModule,
+    MatProgressBarModule,
+    FlexLayoutModule,
   ],
   exports: [
     CommonModule,
@@ -82,6 +86,8 @@ import {MatTimepickerModule} from '@angular/material/timepicker';
     MatSliderModule,
     MatDatepickerModule,
     MatTimepickerModule,
+    FlexLayoutModule,
+    MatProgressBarModule,
 
     TableComponent, // Ensure TableComponent is exported
     TableParentCollapseComponent,
