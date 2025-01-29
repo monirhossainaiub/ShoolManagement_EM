@@ -4,13 +4,15 @@ import sequelize from '../manager/db.manager';
 import { CommonFields } from './audit.model';
 import { Group } from './group.model';
 import { Section } from './section.model';
+import { Shift } from './shift.model';
 
 export class Class extends Model {
   public id!: number;
   public name!: string;
   public description!: string;
-  public readonly Groups!: Group[]; // Alias for the related Groups
-  public readonly Sections!: Section[]; // Alias for the related Groups
+  public readonly groups!: Group[]; // Alias for the related Groups
+  public readonly sections!: Section[]; // Alias for the related Sections
+  public readonly shifts!: Shift[]; // Alias for the related Shifts
 }
 
 Class.init(

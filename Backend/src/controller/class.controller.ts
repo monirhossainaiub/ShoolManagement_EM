@@ -165,6 +165,13 @@ namespace ClassController {
         .status(400)
         .json(createResponse(false, null, ["Invalid class ID"], "Bad request"));
     }
+    
+    const result = await ClassService.getInstance().getById(classId);
+    if (!result) {
+      return res
+        .status(404)
+        .json(createResponse(false, null, ["Class not found"], "Not Found"));
+    }
   
     // Validate groupIds
     if (!Array.isArray(groupIds) || !groupIds.every((id) => typeof id === "number")) {
@@ -222,7 +229,12 @@ namespace ClassController {
           createResponse(false, null, ["Invalid class ID"], "Bad request")
         );
     }
-  
+    const result = await ClassService.getInstance().getById(classId);
+    if (!result) {
+      return res
+        .status(404)
+        .json(createResponse(false, null, ["Class not found"], "Not Found"));
+    }
     // Fetch the assigned groups for the class
     const groups = await ClassService.getInstance().retrieveAssignedGroupsToClassAsync(classId);
   
@@ -241,9 +253,9 @@ namespace ClassController {
 
   export const getAssignedClassGroups = asyncHandler(async (req: Request, res: Response) => {
     // Fetch all mapped classes and their associated groups
-    console.log('assigned class grouped ', )
+  
     const assignedClassGroups = await ClassService.getInstance().getAssignedClassGroups();
-    console.log(assignedClassGroups)
+   
     return res
       .status(200)
       .json(
@@ -267,7 +279,14 @@ namespace ClassController {
         .status(400)
         .json(createResponse(false, null, ["Invalid class ID"], "Bad request"));
     }
-  
+
+    const result = await ClassService.getInstance().getById(classId);
+    if (!result) {
+      return res
+        .status(404)
+        .json(createResponse(false, null, ["Class not found"], "Not Found"));
+    }
+
     // Validate sectionIds
     if (!Array.isArray(sectionIds) || !sectionIds.every((id) => typeof id === "number")) {
       return res
@@ -324,6 +343,13 @@ namespace ClassController {
           createResponse(false, null, ["Invalid class ID"], "Bad request")
         );
     }
+
+    const result = await ClassService.getInstance().getById(classId);
+    if (!result) {
+      return res
+        .status(404)
+        .json(createResponse(false, null, ["Class not found"], "Not Found"));
+    }
   
     // Fetch the assigned sections for the class
     const sections = await ClassService.getInstance().retrieveAssignedSectionsToClassAsync(classId);
@@ -343,9 +369,9 @@ namespace ClassController {
 
   export const getAssignedClassSections = asyncHandler(async (req: Request, res: Response) => {
     // Fetch all mapped classes and their associated sections
-    console.log('assigned class sectioned ', )
+    
     const assignedClassSections = await ClassService.getInstance().getAssignedClassSections();
-    console.log(assignedClassSections)
+    
     return res
       .status(200)
       .json(
@@ -369,7 +395,14 @@ namespace ClassController {
         .status(400)
         .json(createResponse(false, null, ["Invalid class ID"], "Bad request"));
     }
-  
+
+    const result = await ClassService.getInstance().getById(classId);
+    if (!result) {
+      return res
+        .status(404)
+        .json(createResponse(false, null, ["Class not found"], "Not Found"));
+    }
+
     // Validate shiftIds
     if (!Array.isArray(shiftIds) || !shiftIds.every((id) => typeof id === "number")) {
       return res
@@ -426,7 +459,14 @@ namespace ClassController {
           createResponse(false, null, ["Invalid class ID"], "Bad request")
         );
     }
-  
+
+    const result = await ClassService.getInstance().getById(classId);
+    if (!result) {
+      return res
+        .status(404)
+        .json(createResponse(false, null, ["Class not found"], "Not Found"));
+    }
+
     // Fetch the assigned shifts for the class
     const shifts = await ClassService.getInstance().retrieveAssignedShiftsToClassAsync(classId);
   
@@ -445,9 +485,8 @@ namespace ClassController {
 
   export const getAssignedClassShifts = asyncHandler(async (req: Request, res: Response) => {
     // Fetch all mapped classes and their associated shifts
-    console.log('assigned class shifted ', )
+    
     const assignedClassShifts = await ClassService.getInstance().getAssignedClassShifts();
-    console.log(assignedClassShifts)
     return res
       .status(200)
       .json(
