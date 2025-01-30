@@ -38,7 +38,7 @@
       <ng-container *ngFor="let classGroup of paginatedData; let classGroupIndex = index">
         <tr>
           <td>
-            <ngb-highlight [result]="classGroup.className" [term]="searchTerm"></ngb-highlight>
+            <ngb-highlight [result]="classGroup.name" [term]="searchTerm"></ngb-highlight>
           </td>
           <td>
             <ul class="list-unstyled mb-0">

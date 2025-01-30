@@ -1,8 +1,8 @@
 import { Group, GroupDto } from "../../groups/models/group";
 
 export interface ClassGroupDto{
-    classId: number;
-    className: string;
+    id: number;
+    name: string;
     groups: Group[];
 }
 

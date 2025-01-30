@@ -15,8 +15,6 @@ import { ClassGroupDialogComponent } from './class-group-dialog.component';
     standalone: false
 })
 export class ClassGroupsComponent implements OnInit {
-  // form: FormGroup;
-  // formFields: any[] = [];
   classes: any[] = [];
   groups: any[] = [];
 
@@ -84,7 +82,6 @@ export class ClassGroupsComponent implements OnInit {
     this.groupService.getAllClassesWithGroups().subscribe({
       next: (data: any[]) => {
         this.classGroups = data;
-        console.log(this.classGroups);
         this.updateTable();
       },
       error: (error) => {
@@ -98,37 +95,43 @@ export class ClassGroupsComponent implements OnInit {
    * Filter, sort, and paginate the table data.
    */
   updateTable(): void {
+    // Ensure searchTerm is not undefined
+    const searchTerm = this.searchTerm?.toLowerCase() || '';
+  
     // Filter by search term
     this.filteredData = this.classGroups.filter((classGroup) => {
-      const matchesClassName = classGroup.className
-        .toLowerCase()
-        .includes(this.searchTerm.toLowerCase());
-      const matchesGroupName = classGroup.groups.some((group) =>
-        group.name.toLowerCase().includes(this.searchTerm.toLowerCase())
-      );
+      const className = classGroup?.name || ''; // Ensure it's a string
+      const matchesClassName = className.toLowerCase().includes(searchTerm);
+  
+      const matchesGroupName = classGroup.groups?.some((group) => {
+        const groupName = group?.name || ''; // Ensure it's a string
+        return groupName.toLowerCase().includes(searchTerm);
+      });
+  
       return matchesClassName || matchesGroupName;
     });
-
+  
     // Sort the filtered data
     this.filteredData.sort((a, b) => {
-      const valueA = this.sortBy === 'className' ? a.className : '';
-      const valueB = this.sortBy === 'className' ? b.className : '';
-
+      const valueA = this.sortBy === 'className' ? a.name || '' : '';
+      const valueB = this.sortBy === 'className' ? b.name || '' : '';
+  
       const comparison =
         valueA.toLowerCase() < valueB.toLowerCase()
           ? -1
           : valueA.toLowerCase() > valueB.toLowerCase()
           ? 1
           : 0;
-
+  
       return this.sortDirection === 'asc' ? comparison : -comparison;
     });
-
+  
     // Paginate the sorted data
     const start = (this.page - 1) * this.pageSize;
     const end = start + this.pageSize;
     this.paginatedData = this.filteredData.slice(start, end);
   }
+  
 
   sortColumn(column: string): void {
     if (this.sortBy === column) {

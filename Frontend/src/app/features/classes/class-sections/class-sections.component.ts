@@ -90,43 +90,7 @@ export class ClassSectionsComponent implements OnInit {
       },
     });
   }
-
-  /**
-   * Filter, sort, and paginate the table data.
-   */
-  // updateTable(): void {
-  //   // Filter by search term
-  //   this.filteredData = this.classSections.filter((classSection) => {
-  //     const matchesClassName = classSection?.className
-  //       .toLowerCase()
-  //       .includes(this.searchTerm.toLowerCase());
-  //     const matchesSectionName = classSection.sections.some((section) =>
-  //       section.name.toLowerCase().includes(this.searchTerm.toLowerCase())
-  //     );
-  //     return matchesClassName || matchesSectionName;
-  //   });
-
-  //   // Sort the filtered data
-  //   this.filteredData.sort((a, b) => {
-  //     const valueA = this.sortBy === 'className' ? a.className : '';
-  //     const valueB = this.sortBy === 'className' ? b.className : '';
-
-  //     const comparison =
-  //       valueA.toLowerCase() < valueB.toLowerCase()
-  //         ? -1
-  //         : valueA.toLowerCase() > valueB.toLowerCase()
-  //         ? 1
-  //         : 0;
-
-  //     return this.sortDirection === 'asc' ? comparison : -comparison;
-  //   });
-
-  //   // Paginate the sorted data
-  //   const start = (this.page - 1) * this.pageSize;
-  //   const end = start + this.pageSize;
-  //   this.paginatedData = this.filteredData.slice(start, end);
-  // }
-
+ 
   updateTable(): void {
     // Filter by search term
     this.filteredData = this.classSections.filter((classSection) => {
