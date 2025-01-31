@@ -2,12 +2,7 @@
 import { DataTypes } from 'sequelize';
 
 export const CommonFields = {
-//   id: {
-//     type: DataTypes.BIGINT,
-//     autoIncrement: true,
-//     allowNull: false,
-//     primaryKey: true,
-//   },
+
   createdBy: {
     type: DataTypes.BIGINT,
     allowNull: true,
