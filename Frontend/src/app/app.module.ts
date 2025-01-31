@@ -16,6 +16,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatTimepickerModule } from '@angular/material/timepicker';
+import { MatMenuModule } from '@angular/material/menu';
 
 @NgModule({
   declarations: [
@@ -34,6 +35,7 @@ import { MatTimepickerModule } from '@angular/material/timepicker';
     // ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
+    MatMenuModule,
     // MatTimepickerModule,
     // MatNativeDateModule, // Add this for timepicker functionality
     
