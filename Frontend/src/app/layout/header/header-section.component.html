@@ -23,13 +23,27 @@
       </button>
     </mat-menu>
     <mat-menu #HumanResources="matMenu">
-      <button mat-menu-item>Insects</button>
-      <button mat-menu-item>Molluscs</button>
-      <button mat-menu-item>Crustaceans</button>
-      <button mat-menu-item>Corals</button>
-      <button mat-menu-item>Arachnids</button>
-      <button mat-menu-item>Velvet worms</button>
-      <button mat-menu-item>Horseshoe crabs</button>
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/designations')">Designations</a>
+      </button>
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/departments')">Departments</a>
+      </button>
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/leave-types')">Leave Types</a>
+      </button>
+      <button mat-menu-item [matMenuTriggerFor]="staf">
+       Stafs
+      </button>
+    </mat-menu>
+    <mat-menu #staf="matMenu">
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/contract-types')">Contract Types</a>
+      </button>
+      <button mat-menu-item>Amphibians</button>
+      <button mat-menu-item>Reptiles</button>
+      <button mat-menu-item>Birds</button>
+      <button mat-menu-item>Mammals</button>
     </mat-menu>
   </div>
 </header>

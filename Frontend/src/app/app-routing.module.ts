@@ -11,7 +11,12 @@ const routes: Routes = [
   { path: 'payment-methods', loadChildren: () => import('./features/payment-methods/payment-methods.module').then(m => m.PaymentMethodsModule) },
   { path: 'income-heads', loadChildren: () => import('./features/income-heads/income-heads.module').then(m => m.IncomeHeadsModule) },
   { path: 'expense-heads', loadChildren: () => import('./features/expense-heads/expense-heads.module').then(m => m.ExpenseHeadsModule) },
-  { path: 'expenses', loadChildren: () => import('./features/expenses/expenses.module').then(m => m.ExpensesModule) }
+  { path: 'expenses', loadChildren: () => import('./features/expenses/expenses.module').then(m => m.ExpensesModule) },
+  { path: 'designations', loadChildren: () => import('./features/designations/designations.module').then(m => m.DesignationsModule) },
+  { path: 'departments', loadChildren: () => import('./features/departments/departments.module').then(m => m.DepartmentsModule) },
+  { path: 'leave-types', loadChildren: () => import('./features/leave-types/leave-types.module').then(m => m.LeaveTypesModule) },
+  { path: 'stafs', loadChildren: () => import('./features/stafs/stafs.module').then(m => m.StafsModule) },
+  { path: 'contract-types', loadChildren: () => import('./features/contract-type/contract-type.module').then(m => m.ContractTypeModule) }
 ];
 
 @NgModule({

@@ -11,7 +11,7 @@ export interface Field {
 export interface PaymentMethod extends BaseEntity {
     id?: number;
     name: string;
-    active: boolean;
+    active?: boolean;
     description?:string;
   }
 

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { SharedService } from '../../shared/shared.services';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-header-section',
@@ -10,7 +11,7 @@ import { SharedService } from '../../shared/shared.services';
 export class HeaderSectionComponent {
   isNavbarCollapsed = true;
 
-  constructor(private sharedService: SharedService) {}
+  constructor(private sharedService: SharedService, private router: Router) {}
 
   onVNavCollapsable(): void {
     this.sharedService.onSidebarToggle();
@@ -19,6 +20,10 @@ export class HeaderSectionComponent {
 
   collapseNavbar(): void {
     this.isNavbarCollapsed = true;
+  }
+
+  onSelectMenu(menuRoute: any): void {
+    this.router.navigate([menuRoute]);
   }
 
 }

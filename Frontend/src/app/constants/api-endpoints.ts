@@ -6,9 +6,15 @@ export const API_ENDPOINTS = {
     SECTIONS: '/api/sections',
     SHIFTS: '/api/shifts',
     PAYMENTMETHODS: '/api/payment-methods',
+    DESIGNATIONS: '/api/designations',
+    DEPARTMENTS: '/api/departments',
+    LEAVETYPES: '/api/leave-types',
+    CONTRACTTYPES: '/api/contract-types',
+
     INCOMEHEADS: '/api/income-heads',
     EXPENSEHEADS: '/api/expense-heads',
     EXPENES: '/api/expenses',
+
     // Add other endpoints as needed
   };
    
