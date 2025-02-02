@@ -11,6 +11,10 @@ import designationRouter from './designation.route';
 import departmentRouter from './department.route';
 import leaveTypeRouter from './leave-type.route';
 import contractTypRouter from './contract-type.route';
+import roleRouter from './role.route';
+import feeHeadRouter from './fee-head.route';    
+
+
 import incomeHeadRouter from './incomeHead.route';
 import incomeRouter from './income.route';
 import expenseHeadRouter from './expenseHead.route';
@@ -47,6 +51,8 @@ const routes = ({ app }: RoutesInput) => {
     app.use(BASE_URL + '/departments', asyncHandler(departmentRouter));
     app.use(BASE_URL + '/leave-types', asyncHandler(leaveTypeRouter));
     app.use(BASE_URL + '/contract-types', asyncHandler(contractTypRouter));
+    app.use(BASE_URL + '/roles', asyncHandler(roleRouter));
+    app.use(BASE_URL + '/fee-heads', asyncHandler(feeHeadRouter));
 
     app.use(BASE_URL + '/income-heads', asyncHandler(incomeHeadRouter));
     app.use(BASE_URL + '/incomes', asyncHandler(incomeRouter));

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: '', redirectTo: '/', pathMatch: 'full' },
   { path: 'countries', loadChildren: () => import('./features/countries/countries.module').then(m => m.CountriesModule) }, 
   { path: 'groups', loadChildren: () => import('./features/groups/groups.module').then(m => m.GroupsModule) }, 
   { path: 'classes', loadChildren: () => import('./features/classes/classes.module').then(m => m.ClassesModule) }, 
@@ -16,7 +16,9 @@ const routes: Routes = [
   { path: 'departments', loadChildren: () => import('./features/departments/departments.module').then(m => m.DepartmentsModule) },
   { path: 'leave-types', loadChildren: () => import('./features/leave-types/leave-types.module').then(m => m.LeaveTypesModule) },
   { path: 'stafs', loadChildren: () => import('./features/stafs/stafs.module').then(m => m.StafsModule) },
-  { path: 'contract-types', loadChildren: () => import('./features/contract-type/contract-type.module').then(m => m.ContractTypeModule) }
+  { path: 'contract-types', loadChildren: () => import('./features/contract-type/contract-type.module').then(m => m.ContractTypeModule) },
+  { path: 'roles', loadChildren: () => import('./roles/roles.module').then(m => m.RolesModule) },
+  { path: 'fee-heads', loadChildren: () => import('./fee-heads/fee-heads.module').then(m => m.FeeHeadsModule) }
 ];
 
 @NgModule({
