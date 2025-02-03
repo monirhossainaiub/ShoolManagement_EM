@@ -1,0 +1,9 @@
+<app-table 
+[columns]="columns" 
+[data]="feeHeads" 
+[entityName]="entityName"
+[tableTitle]="title"
+(newItemEvent)="addNewItem()" 
+(editItemEvent)="editItem($event)" 
+(deleteItemEvent)="deleteItem($event)" >
+</app-table>

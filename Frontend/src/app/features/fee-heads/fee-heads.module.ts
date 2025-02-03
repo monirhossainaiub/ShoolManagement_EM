@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { FeeHeadsRoutingModule } from './fee-heads-routing.module';
 import { FeeHeadsComponent } from './fee-heads.component';
-import { SharedModule } from '../shared/shared.module';
+import { SharedModule } from '../../shared/shared.module';
 
 
 @NgModule({

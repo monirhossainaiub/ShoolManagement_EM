@@ -11,6 +11,7 @@ export const API_ENDPOINTS = {
     LEAVETYPES: '/api/leave-types',
     CONTRACTTYPES: '/api/contract-types',
     ROLES: '/api/roles',
+    FEEHEADS: '/api/fee-heads',
 
     INCOMEHEADS: '/api/income-heads',
     EXPENSEHEADS: '/api/expense-heads',

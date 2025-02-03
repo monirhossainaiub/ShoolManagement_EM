@@ -18,7 +18,7 @@ const routes: Routes = [
   { path: 'stafs', loadChildren: () => import('./features/stafs/stafs.module').then(m => m.StafsModule) },
   { path: 'contract-types', loadChildren: () => import('./features/contract-type/contract-type.module').then(m => m.ContractTypeModule) },
   { path: 'roles', loadChildren: () => import('./roles/roles.module').then(m => m.RolesModule) },
-  { path: 'fee-heads', loadChildren: () => import('./fee-heads/fee-heads.module').then(m => m.FeeHeadsModule) }
+  { path: 'fee-heads', loadChildren: () => import('./features/fee-heads/fee-heads.module').then(m => m.FeeHeadsModule) }
 ];
 
 @NgModule({

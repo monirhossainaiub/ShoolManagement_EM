@@ -21,6 +21,9 @@
       <button mat-menu-item [matMenuTriggerFor]="HumanResources">
         Human Resources
       </button>
+      <button mat-menu-item [matMenuTriggerFor]="Fees">
+        Fees
+      </button>
     </mat-menu>
     <mat-menu #HumanResources="matMenu">
       <button mat-menu-item>
@@ -34,6 +37,11 @@
       </button>
       <button mat-menu-item [matMenuTriggerFor]="staf">
        Stafs
+      </button>
+    </mat-menu>
+    <mat-menu #Fees="matMenu">
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/fee-heads')">Fee Heads</a>
       </button>
     </mat-menu>
     <mat-menu #staf="matMenu">
