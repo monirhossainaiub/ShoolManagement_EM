@@ -1,3 +1,5 @@
+import { HostelsComponent } from "../features/hostels/hostels.component";
+
 export const API_ENDPOINTS = {
     ADDRESS: '/api/address',
     COUNTRIES: '/api/countries',
@@ -12,6 +14,9 @@ export const API_ENDPOINTS = {
     CONTRACTTYPES: '/api/contract-types',
     ROLES: '/api/roles',
     FEEHEADS: '/api/fee-heads',
+
+    HOSTELTYPES: '/api/hostel-types',
+    HOSTELS: '/api/hostels',
 
     INCOMEHEADS: '/api/income-heads',
     EXPENSEHEADS: '/api/expense-heads',

@@ -24,6 +24,9 @@
       <button mat-menu-item [matMenuTriggerFor]="Fees">
         Fees
       </button>
+      <button mat-menu-item [matMenuTriggerFor]="HostelManagement">
+        Hoste Management
+      </button>
     </mat-menu>
     <mat-menu #HumanResources="matMenu">
       <button mat-menu-item>
@@ -50,6 +53,14 @@
       </button>
       <button mat-menu-item>
         <a (click)="onSelectMenu('/roles')">Roles</a>
+      </button>
+    </mat-menu>
+    <mat-menu #HostelManagement="matMenu">
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/hostel-types')">Hostel Types</a>
+      </button>
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/hostels')">Hostels</a>
       </button>
     </mat-menu>
   </div>

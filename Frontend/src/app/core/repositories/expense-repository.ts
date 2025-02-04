@@ -5,8 +5,6 @@ import { GenericRepository } from '../../shared/generic-repository';
 
 import { API_ENDPOINTS } from '../../constants/api-endpoints';
 import { environment } from '../../environment/environment';
-import { map, Observable } from 'rxjs';
-import { ApiResponse } from '../../shared/models/api-response';
 import { Expense } from '../../features/expenses/models/expense.model';
 
 @Injectable({

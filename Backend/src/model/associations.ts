@@ -10,6 +10,8 @@ import { IncomeHead } from './incomeHead.model';
 import { Expense } from './expense.model';
 import { ExpenseHead } from './expenseHead.model';
 import { PaymentMethod } from './paymentMethod.model';
+import { Hostel } from './hostel.model';
+import { HostelType } from './hostel-type.model';
 
 export const defineAssociations = () => {
   // Group and Class
@@ -37,4 +39,8 @@ export const defineAssociations = () => {
   // Expenseand paymentmethod associations
   Expense.belongsTo(PaymentMethod, { foreignKey: 'paymentMethodId', as: 'paymentMethod' });
   PaymentMethod.hasMany(Expense, { foreignKey: 'paymentMethodId', as: 'expenses' });
+
+  // Hostel and HostelType. One to Many relation ship between Hostel and HostelType
+  Hostel.belongsTo(HostelType, { foreignKey: "typeId", as: "hostelType" });
+  HostelType.hasMany(Hostel, { foreignKey: "typeId", as: "hostels" });
 };
