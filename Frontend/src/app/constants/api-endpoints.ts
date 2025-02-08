@@ -14,10 +14,12 @@ export const API_ENDPOINTS = {
     CONTRACTTYPES: '/api/contract-types',
     ROLES: '/api/roles',
     FEEHEADS: '/api/fee-heads',
+    ROOMTYPES: '/api/room-types',
 
     HOSTELTYPES: '/api/hostel-types',
     HOSTELS: '/api/hostels',
-
+    HOSTELROOMS: '/api/hostel-rooms',
+    
     INCOMEHEADS: '/api/income-heads',
     EXPENSEHEADS: '/api/expense-heads',
     EXPENES: '/api/expenses',

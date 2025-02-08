@@ -17,6 +17,7 @@ import feeHeadRouter from './fee-head.route';
 import hostelTypeRouter from './hostel-type.route';
 import hostelRouter from './hostel.route';
 import roomTypeRouter from './room-type.route';
+import hostelRoomRouter from './hostel-room.route';
 
 import incomeHeadRouter from './incomeHead.route';
 import incomeRouter from './income.route';
@@ -61,6 +62,7 @@ const routes = ({ app }: RoutesInput) => {
     app.use(BASE_URL + '/hostel-types', asyncHandler(hostelTypeRouter));
     app.use(BASE_URL + '/hostels', asyncHandler(hostelRouter));
     app.use(BASE_URL + '/room-types', asyncHandler(roomTypeRouter));
+    app.use(BASE_URL + '/hostel-rooms', asyncHandler(hostelRoomRouter));
 
     app.use(BASE_URL + '/income-heads', asyncHandler(incomeHeadRouter));
     app.use(BASE_URL + '/incomes', asyncHandler(incomeRouter));

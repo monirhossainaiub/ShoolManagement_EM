@@ -20,6 +20,15 @@ ng generate component table-parent-collapse --module=shared
 ng generate module products --route products --module app.module
 
 ng generate module groups --route groups --module app.module
+ng generate module contractType --route contractType --module app.module
+ng generate module roles --route roles --module app.module
+ng generate module feeHeads --route feeHeads --module app.module
+
+//hostel management
+ng generate module hostelTypes --route hostelTypes --module app.module
+ng generate module hostels --route hostels --module app.module
+ng generate module roomTypes --route roomTypes --module app.module
+ng generate module hostelRooms --route hostelRooms --module app.module
 
 ng generate module paymentMethods--route paymentMethods --module app.module
 ng generate module designations --route designations --module app.module

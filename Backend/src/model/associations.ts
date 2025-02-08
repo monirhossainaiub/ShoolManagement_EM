@@ -12,6 +12,8 @@ import { ExpenseHead } from './expenseHead.model';
 import { PaymentMethod } from './paymentMethod.model';
 import { Hostel } from './hostel.model';
 import { HostelType } from './hostel-type.model';
+import { HostelRoom } from './hostel-room.model';
+import { RoomType } from './room-type.model';
 
 export const defineAssociations = () => {
   // Group and Class
@@ -43,4 +45,12 @@ export const defineAssociations = () => {
   // Hostel and HostelType. One to Many relation ship between Hostel and HostelType
   Hostel.belongsTo(HostelType, { foreignKey: "typeId", as: "hostelType" });
   HostelType.hasMany(Hostel, { foreignKey: "typeId", as: "hostels" });
+
+  // Hostel and HostelRoom. One to Many relation ship between Hostel and HostelRoom
+  Hostel.hasMany(HostelRoom, { foreignKey: "hostelId", as: "rooms" });
+  HostelRoom.belongsTo(Hostel, { foreignKey: "hostelId", as: "hostel" });
+
+  // HostelRoom and RoomType. One to Many relation ship between HostelRoom and RoomType
+  HostelRoom.belongsTo(RoomType, { foreignKey: "roomTypeId", as: "roomType" });
+  RoomType.hasMany(HostelRoom, { foreignKey: "roomTypeId", as: "rooms" });
 };

@@ -20,7 +20,9 @@ const routes: Routes = [
   { path: 'roles', loadChildren: () => import('./roles/roles.module').then(m => m.RolesModule) },
   { path: 'fee-heads', loadChildren: () => import('./features/fee-heads/fee-heads.module').then(m => m.FeeHeadsModule) },
   { path: 'hostel-types', loadChildren: () => import('./features/hostel-types/hostel-types.module').then(m => m.HostelTypesModule) },
-  { path: 'hostels', loadChildren: () => import('./features/hostels/hostels.module').then(m => m.HostelsModule) }
+  { path: 'hostels', loadChildren: () => import('./features/hostels/hostels.module').then(m => m.HostelsModule) },
+  { path: 'room-types', loadChildren: () => import('./features/room-types/room-types.module').then(m => m.RoomTypesModule) },
+  { path: 'hostel-rooms', loadChildren: () => import('./features/hostel-rooms/hostel-rooms.module').then(m => m.HostelRoomsModule) }
 ];
 
 @NgModule({
