@@ -84,7 +84,7 @@ class ClassRepository {
       const existingClass = await Class.findByPk(classId, {
         include: {
           model: Group,
-          as: 'groups', // Ensure the alias matches the association
+          as: 'Groups', // Ensure the alias matches the association
           through: { attributes: [] }, // Exclude join table attributes
         },
       });
@@ -95,11 +95,11 @@ class ClassRepository {
   
       // Ensure `Groups` is accessible and correctly typed
       const classWithGroups = existingClass as InstanceType<typeof Class> & {
-        groups: { id: number }[];
+        Groups: { id: number }[];
       };
   
       // Get the IDs of currently associated groups
-      const existingGroupIds = classWithGroups.groups.map((group) => group.id);
+      const existingGroupIds = classWithGroups.Groups.map((group) => group.id);
   
       // Determine groups to add and remove
       const groupsToAdd = groupIds.filter((id) => !existingGroupIds.includes(id));
@@ -146,7 +146,7 @@ class ClassRepository {
         include: [
           {
             model: Group,
-            as: 'groups', // Alias for the relation
+            as: 'Groups', // Alias for the relation
             through: { attributes: [] }, // Exclude join table attributes
           },
         ],
@@ -156,8 +156,13 @@ class ClassRepository {
       if (!existingClass) {
         throw new Error(`Class with ID '${classId}' was not found.`);
       }
-      return existingClass.groups || [];
-    } catch (error:any) {
+  
+      // Use the alias 'Groups' to access related groups
+      const assignedGroups = (existingClass as InstanceType<typeof Class> & { Groups: Group[] }).Groups;
+  
+      // Return the list of assigned groups
+      return assignedGroups;
+    } catch (error) {
       // Handle and log errors
       console.error(`Error retrieving groups for class ID '${classId}':`, error);
       throw new Error('Failed to retrieve assigned groups for the class.');
@@ -170,20 +175,26 @@ class ClassRepository {
       include: [
         {
           model: Group,
-          as: 'groups', // Assuming alias 'Groups' is used in the association
+          as: 'Groups', // Assuming alias 'Groups' is used in the association
           through: { attributes: [] }, // Exclude join table attributes
+          // attributes: ['id', 'name', 'description'], // Only fetch group id, name, and description
           required: true, // Ensures only classes with associated groups are included
         },
       ],
       // attributes: ['id', 'name', 'description'], // Fetch only class id, name, and description
     });
     
-
-    return results.map((classItem: any) => {
-      const classData = classItem.toJSON(); // Convert Sequelize instance to plain object
-  
-      return classData;
-    });
+    
+    return results.map((classItem: any) => ({
+      classId: classItem.id,
+      className: classItem.name,
+      description: classItem.description,
+      groups: classItem.Groups.map((group: any) => ({
+        id: group.id,
+        name: group.name,
+        description: group.description,
+      })),
+    }));
     
   }
 
@@ -197,7 +208,7 @@ class ClassRepository {
       const existingClass = await Class.findByPk(classId, {
         include: {
           model: Section,
-          as: 'sections', // Ensure the alias matches the association
+          as: 'Sections', // Ensure the alias matches the association
           through: { attributes: [] }, // Exclude join table attributes
         },
       });
@@ -208,11 +219,11 @@ class ClassRepository {
   
       // Ensure `Sections` is accessible and correctly typed
       const classWithSections = existingClass as InstanceType<typeof Class> & {
-        sections: { id: number }[];
+        Sections: { id: number }[];
       };
   
       // Get the IDs of currently associated sections
-      const existingSectionIds = classWithSections.sections.map((section) => section.id);
+      const existingSectionIds = classWithSections.Sections.map((section) => section.id);
   
       // Determine sections to add and remove
       const sectionsToAdd = sectionIds.filter((id) => !existingSectionIds.includes(id));
@@ -253,29 +264,33 @@ class ClassRepository {
   
   public async retrieveAssignedSectionsToClassAsync(classId: number): Promise<Section[]> {
     try {
-      // Fetch the class along with its associated sections using the correct alias 'sections'
+      // Fetch the class along with its associated sections using the alias 'Sections'
       const existingClass = await Class.findOne({
         where: { id: classId },
         include: [
           {
             model: Section,
-            as: 'sections', // Correct alias based on your association
+            as: 'Sections', // Alias for the relation
             through: { attributes: [] }, // Exclude join table attributes
+            order: [['name', 'ASC']],
           },
         ],
-        order: [['name', 'ASC']], // Move order outside include
       });
   
-      // Ensure existingClass is found and has associated sections
+      // Check if the class exists
       if (!existingClass) {
-        throw new Error(`Class with ID '${classId}' not found.`);
+        throw new Error(`Class with ID '${classId}' was not found.`);
       }
   
-      // Correctly access the associated sections using 'sections'
-      return existingClass.sections || [];
-    } catch (error: any) {
+      // Use the alias 'Sections' to access related sections
+      const assignedSections = (existingClass as InstanceType<typeof Class> & { Sections: Section[] }).Sections;
+  
+      // Return the list of assigned sections
+      return assignedSections;
+    } catch (error) {
+      // Handle and log errors
       console.error(`Error retrieving sections for class ID '${classId}':`, error);
-      throw new Error(error?.message);
+      throw new Error('Failed to retrieve assigned sections for the class.');
     }
   }
   
@@ -285,7 +300,7 @@ class ClassRepository {
       include: [
         {
           model: Section,
-          as: 'sections', // Alias for the association
+          as: 'Sections', // Alias for the association
           through: { attributes: [] }, // Exclude join table attributes
           required: true, // Ensures only classes with associated sections are included
         },
@@ -295,6 +310,11 @@ class ClassRepository {
     // Map the results and rename 'Sections' to 'sections'
     return results.map((classItem: any) => {
       const classData = classItem.toJSON(); // Convert Sequelize instance to plain object
+  
+      // Rename 'Sections' to 'sections' and remove the original 'Sections'
+      classData.sections = classData.Sections;
+      delete classData.Sections;
+  
       return classData;
     });
   }
@@ -309,7 +329,7 @@ class ClassRepository {
       const existingClass = await Class.findByPk(classId, {
         include: {
           model: Shift,
-          as: 'shifts', // Ensure the alias matches the association
+          as: 'Shifts', // Ensure the alias matches the association
           through: { attributes: [] }, // Exclude join table attributes
         },
       });
@@ -320,11 +340,11 @@ class ClassRepository {
   
       // Ensure `Shifts` is accessible and correctly typed
       const classWithShifts = existingClass as InstanceType<typeof Class> & {
-        shifts: { id: number }[];
+        Shifts: { id: number }[];
       };
   
       // Get the IDs of currently associated shifts
-      const existingShiftIds = classWithShifts.shifts.map((shift) => shift.id);
+      const existingShiftIds = classWithShifts.Shifts.map((shift) => shift.id);
   
       // Determine shifts to add and remove
       const shiftsToAdd = shiftIds.filter((id) => !existingShiftIds.includes(id));
@@ -371,7 +391,7 @@ class ClassRepository {
         include: [
           {
             model: Shift,
-            as: 'shifts', // Alias for the relation
+            as: 'Shifts', // Alias for the relation
             through: { attributes: [] }, // Exclude join table attributes
             order: [['name', 'ASC']],
           },
@@ -382,7 +402,12 @@ class ClassRepository {
       if (!existingClass) {
         throw new Error(`Class with ID '${classId}' was not found.`);
       }
-      return existingClass.shifts || [];
+  
+      // Use the alias 'Shifts' to access related shifts
+      const assignedShifts = (existingClass as InstanceType<typeof Class> & { Shifts: Shift[] }).Shifts;
+  
+      // Return the list of assigned shifts
+      return assignedShifts;
     } catch (error) {
       // Handle and log errors
       console.error(`Error retrieving shifts for class ID '${classId}':`, error);
@@ -396,15 +421,21 @@ class ClassRepository {
       include: [
         {
           model: Shift,
-          as: 'shifts', // Alias for the association
+          as: 'Shifts', // Alias for the association
           through: { attributes: [] }, // Exclude join table attributes
           required: true, // Ensures only classes with associated shifts are included
         },
       ],
     });
   
+    // Map the results and rename 'Shifts' to 'shifts'
     return results.map((classItem: any) => {
       const classData = classItem.toJSON(); // Convert Sequelize instance to plain object
+  
+      // Rename 'Shifts' to 'shifts' and remove the original 'Shifts'
+      classData.shifts = classData.Shifts;
+      delete classData.Shifts;
+  
       return classData;
     });
   }
