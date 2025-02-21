@@ -29,6 +29,9 @@ import errorMiddleware from "../middleware/errorMiddleware";
 import { asyncHandler } from "../middleware/asyncHandler";
 import ClassController from "../controller/class.controller";
 
+import guardianRouter from './guardian.route'; 
+import fileRoutes from './file.routes';
+
 const BASE_URL = process.env.BASE_URL || '/api';
 
 const routes = ({ app }: RoutesInput) => {
@@ -76,6 +79,10 @@ const routes = ({ app }: RoutesInput) => {
     app.use(BASE_URL + '/classes-groups', asyncHandler(ClassController.getAssignedClassGroups));
     app.use(BASE_URL + '/classes-sections', asyncHandler(ClassController.getAssignedClassSections));
     app.use(BASE_URL + '/classes-shifts', asyncHandler(ClassController.getAssignedClassShifts));
+    app.use(BASE_URL + '/classes-shifts', asyncHandler(ClassController.getAssignedClassShifts));
+    
+    app.use(BASE_URL + '/guardians', asyncHandler(guardianRouter));
+    app.use(BASE_URL + '/files', asyncHandler(fileRoutes));
     
 
     // Get invalid request

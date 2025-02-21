@@ -9,7 +9,7 @@ import Routers from "./routes/route";
 import path from 'path';
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
-
+import fileUpload from 'express-fileupload'; // Add this line
 
 import sequelize from './manager/db.manager';
 import globalErrorHandler from "./middleware/globalErrorHandler";
@@ -68,6 +68,7 @@ const optionsUrlencoded ={
 
 app.use(express.json(optionsJson));
 app.use(express.urlencoded(optionsUrlencoded));
+app.use(fileUpload()); // Add this line to handle file uploads
 
 app.use(cookieParser());
 // Prevent parameter pollution 

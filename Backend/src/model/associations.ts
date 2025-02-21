@@ -10,6 +10,9 @@ import { IncomeHead } from './incomeHead.model';
 import { Expense } from './expense.model';
 import { ExpenseHead } from './expenseHead.model';
 import { PaymentMethod } from './paymentMethod.model';
+import { EntityFile } from './file-entity.model';
+import { Guardian } from './guardian.model';
+import { File } from "../model/file.model";
 
 export const defineAssociations = () => {
   // Group and Class
@@ -37,4 +40,9 @@ export const defineAssociations = () => {
   // Expenseand paymentmethod associations
   Expense.belongsTo(PaymentMethod, { foreignKey: 'paymentMethodId', as: 'PaymentMethod' });
   PaymentMethod.hasMany(Expense, { foreignKey: 'paymentMethodId', as: 'Expenses' });
+
+  // Define associations
+  Guardian.hasMany(EntityFile, { foreignKey: 'entityId', as: 'files' });
+  EntityFile.belongsTo(Guardian, { foreignKey: 'entityId' });
+  EntityFile.belongsTo(File, { foreignKey: 'fileId' });
 };
