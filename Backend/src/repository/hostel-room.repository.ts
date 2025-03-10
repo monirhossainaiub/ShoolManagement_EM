@@ -35,13 +35,16 @@ public async getAll(): Promise<any[]> {
       raw: true, // Return plain objects
       nest: true, // Ensure nested data is properly structured
     });
-    return results.map((hostelRoom) => ({
+    let finalResult = results.map((hostelRoom) => ({
       ...hostelRoom,
       hostelName: hostelRoom.hostel?.name || null,
       hostel: undefined, // Remove nested hostel
       roomTypeName: hostelRoom.roomType?.name || null,
       roomType: undefined, // Remove nested hostel
     }));
+
+    console.log(finalResult);
+    return finalResult;
   }
 
   // Get a single hostel entry by its ID

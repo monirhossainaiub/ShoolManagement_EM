@@ -1,4 +1,3 @@
-// guardian.model.ts
 import { Model, DataTypes } from 'sequelize';
 import sequelize from '../manager/db.manager';
 import { CommonFields } from './audit.model';
@@ -39,7 +38,7 @@ Guardian.init(
       allowNull: false,
     },
     relation: {
-      type: DataTypes.ENUM(...Object.values(RelationEnum)), // Use ENUM for RelationEnum
+      type: DataTypes.ENUM(...Object.values(RelationEnum)),
       allowNull: false,
     },
     address: {

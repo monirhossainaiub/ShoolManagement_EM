@@ -1,3 +1,4 @@
+//associations.ts
 import { Class } from './class.model';
 import { Group } from './group.model';
 import { ClassGroups } from './class-group.model';
@@ -13,6 +14,10 @@ import { PaymentMethod } from './paymentMethod.model';
 import { EntityFile } from './file-entity.model';
 import { Guardian } from './guardian.model';
 import { File } from "../model/file.model";
+import { Hostel } from './hostel.model';
+import { HostelType } from './hostel-type.model';
+import { RoomType } from './room-type.model';
+import { HostelRoom } from './hostel-room.model';
 
 export const defineAssociations = () => {
   // Group and Class
@@ -45,4 +50,16 @@ export const defineAssociations = () => {
   Guardian.hasMany(EntityFile, { foreignKey: 'entityId', as: 'files' });
   EntityFile.belongsTo(Guardian, { foreignKey: 'entityId' });
   EntityFile.belongsTo(File, { foreignKey: 'fileId' });
+
+  // Hostel and HostelType associations
+  Hostel.belongsTo(HostelType, { foreignKey: 'typeId', as: 'hostelType' });
+  HostelType.hasMany(Hostel, { foreignKey: 'typeId', as: 'hostels' });
+
+  // HostelRoom and RoomType associations
+  HostelRoom.belongsTo(Hostel, { foreignKey: "hostelId", as: "hostel" });
+  Hostel.hasMany(HostelRoom, { foreignKey: "hostelId", as: "hostelRooms" });
+  
+  HostelRoom.belongsTo(RoomType, { foreignKey: "roomTypeId", as: "roomType" });
+  RoomType.hasMany(HostelRoom, { foreignKey: "roomTypeId", as: "hostelRooms" });
+  
 };

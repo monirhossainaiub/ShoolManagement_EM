@@ -51,7 +51,7 @@ class GuardianRepository {
     return null;
   }
 
-  public async delete(id: number): Promise<boolean> {
+  public async delete(id: number, transaction?: any): Promise<boolean> {
     const guardian = await Guardian.findByPk(id);
     if (guardian) {
       await Guardian.destroy({ where: { id } });

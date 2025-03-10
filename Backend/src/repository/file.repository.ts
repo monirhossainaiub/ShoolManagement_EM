@@ -1,13 +1,12 @@
-// src/repository/file.repository.ts
 import { File } from '../model/file.model';
 import { Optional } from 'sequelize';
 
-export class FileRepository {
+class FileRepository {
   private static fileRepository: FileRepository;
 
   private constructor() {}
 
-  public static getInstance() {
+  public static getInstance(): FileRepository {
     if (!this.fileRepository) {
       this.fileRepository = new FileRepository();
     }
@@ -21,7 +20,7 @@ export class FileRepository {
 
   async createMultiple(files: Partial<File>[], transaction?: any): Promise<File[]> {
     const results = await File.bulkCreate(files, { transaction });
-    return results.map(file => file.get() as File);
+    return results.map((file) => file.get() as File);
   }
 
   async delete(id: number, transaction?: any): Promise<boolean> {

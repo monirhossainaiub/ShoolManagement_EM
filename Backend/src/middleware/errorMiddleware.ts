@@ -16,6 +16,7 @@ const errorMiddleware = (err: any, req: Request, res: Response, next: NextFuncti
         message = err.message;
     }
 
+    console.log(err);
     const response: ApiResponse<null> = createResponse(false, null, [message], message);
 
     res.status(statusCode).json(response);

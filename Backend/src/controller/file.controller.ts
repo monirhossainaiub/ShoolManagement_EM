@@ -19,10 +19,7 @@ namespace FileController {
       );
     }
 
-    // Convert single file to an array
-    const filesArray = Array.isArray(files) ? files : [files];
-
-    const fileIds = await FileService.getInstance().uploadFiles(filesArray);
+    const fileIds = await FileService.getInstance().uploadFiles(files);
     res.status(201).json(
       createResponse(true, fileIds, [], "Files uploaded successfully")
     );

@@ -1,11 +1,11 @@
-import { UploadedFile } from 'express-fileupload';
-import { EntityType } from '../model/enums/entity-type.enum';
-import { Guardian } from '../model/guardian.model';
-import sequelize from '../manager/db.manager';
-import FileService from './file.service';
-import GuardianRepository from '../repository/gurdian.repository';
-import EntityFileRepository from '../repository/file-entity.repository';
-import { EntityFile } from '../model/file-entity.model';
+import { UploadedFile } from "express-fileupload";
+import { EntityType } from "../model/enums/entity-type.enum";
+import { Guardian } from "../model/guardian.model";
+import sequelize from "../manager/db.manager";
+import FileService from "./file.service";
+import GuardianRepository from "../repository/gurdian.repository";
+import EntityFileRepository from "../repository/file-entity.repository";
+import { EntityFile } from "../model/file-entity.model";
 import { File } from "../model/file.model";
 
 class GuardianService {
@@ -29,53 +29,34 @@ class GuardianService {
 
   public async create(
     guardianData: Partial<Guardian>,
-    files?: UploadedFile[]
+    files?: UploadedFile | UploadedFile[]
   ): Promise<Guardian> {
-    const transaction = await sequelize.transaction(); // Start a transaction
     let fileIds: number[] = [];
     let guardian: Guardian | null = null;
 
-    try {
-      // 1. Upload files
-      
-      if (files && files.length > 0) {
-       // fileIds = await this.fileService.uploadFiles(files);
-        console.log('fileIds', fileIds); // Log the uploaded file IDs
-      }
-
-      // 2. Create guardian
-      guardian = await this.guardianRepository.create(guardianData, { transaction });
-      console.log('guardian', guardian);
-      // 3. Link files to guardian
-      if (fileIds.length > 0) {
-        await this.entityFileRepository.bulkCreate(
-          fileIds.map(fileId => ({
-            entityId: guardian?.id,
-            entityType: EntityType.Guardian, // Use the enum
-            fileId,
-          })),
-          { transaction }
-        );
-      }
-
-      await transaction.commit(); // Commit transaction
-      return guardian;
-    } catch (error) {
-      await transaction.rollback(); // Rollback on error
-
-      // 4. Clean up files and associations if the transaction fails
-      if (fileIds.length > 0) {
-        // Delete the files
-        //await this.fileService.deleteFiles(fileIds);
-      }
-      if(guardian){
-        await this.guardianRepository.delete(guardian.id);
-        // Remove the associations (if any were created before the error)
-        await this.entityFileRepository.deleteByEntity(guardian?.id, EntityType.Guardian);
-      }
-
-      throw error;
+    // 1. Upload files
+    if (files) {
+      // Convert single file to an array
+      const filesArray = Array.isArray(files) ? files : [files];
+      fileIds = await FileService.getInstance().uploadFiles(filesArray);
+      console.log("fileIds", fileIds); // Log the uploaded file IDs
     }
+
+    // 2. Create guardian
+    guardian = await this.guardianRepository.create(guardianData);
+    console.log("guardian after save", guardian);
+
+    // // 3. Link files to guardian
+    if (fileIds.length > 0) {
+      await this.entityFileRepository.bulkCreate(
+        fileIds.map((fileId) => ({
+          entityId: guardian?.id,
+          entityType: EntityType.Guardian, // Use the enum
+          fileId,
+        }))
+      );
+    }
+    return guardian;
   }
 
   // public async updateGuardian(

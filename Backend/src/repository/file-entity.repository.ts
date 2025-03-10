@@ -21,6 +21,7 @@ class EntityFileRepository {
 
   async bulkCreate(entityFileData: Partial<EntityFile>[], transaction?: any): Promise<EntityFile[]> {
     const results = await EntityFile.bulkCreate(entityFileData, { transaction });
+    console.log('association results', results); // Log the created entity files
     return results.map((ef) => ef.get() as EntityFile);
   }
 
