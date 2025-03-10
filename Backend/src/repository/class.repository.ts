@@ -169,33 +169,29 @@ class ClassRepository {
     }
   }
   
-  public async getAssignedClassGroups(): Promise<ClassGroupMappedResponseDto[]>{
-    // Transform results into the desired response structure
+  public async getAssignedClassGroups(): Promise<ClassGroupMappedResponseDto[]> {
+    // Fetch results with the necessary associations
     const results = await Class.findAll({
       include: [
         {
           model: Group,
-          as: 'Groups', // Assuming alias 'Groups' is used in the association
+          as: 'Groups', // Alias for the association
           through: { attributes: [] }, // Exclude join table attributes
-          // attributes: ['id', 'name', 'description'], // Only fetch group id, name, and description
           required: true, // Ensures only classes with associated groups are included
         },
       ],
-      // attributes: ['id', 'name', 'description'], // Fetch only class id, name, and description
     });
-    
-    
-    return results.map((classItem: any) => ({
-      classId: classItem.id,
-      className: classItem.name,
-      description: classItem.description,
-      groups: classItem.Groups.map((group: any) => ({
-        id: group.id,
-        name: group.name,
-        description: group.description,
-      })),
-    }));
-    
+  
+    // Map the results and rename 'Groups' to 'groups'
+    return results.map((classItem: any) => {
+      const classData = classItem.toJSON(); // Convert Sequelize instance to plain object
+  
+      // Rename 'Groups' to 'groups' and remove the original 'Groups'
+      classData.groups = classData.Groups;
+      delete classData.Groups;
+  
+      return classData;
+    });
   }
 
   //class section
