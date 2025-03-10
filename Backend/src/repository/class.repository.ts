@@ -74,8 +74,8 @@ class ClassRepository {
     return !!result;
   }
 
-  //class group
-  public async assignOrRemoveGroupsToClass(
+   //class group
+   public async assignOrRemoveGroupsToClass(
     classId: number,
     groupIds: number[]
   ): Promise<boolean> {
@@ -148,6 +148,7 @@ class ClassRepository {
             model: Group,
             as: 'Groups', // Alias for the relation
             through: { attributes: [] }, // Exclude join table attributes
+            order: [['name', 'ASC']],
           },
         ],
       });
