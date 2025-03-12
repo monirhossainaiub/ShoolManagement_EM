@@ -1,6 +1,5 @@
-<!-- Start Vertical Navigation -->
 <div id="vnav" class="vnav" [class.vnav-collapse]="isNavbarCollapsed" #toggleMenu>
-
+<!-- 
     <div id="menuHomePage" class="vnav-items" [ngClass]="{'active' : isMenuActive[0]}" routerLinkActive="active">
         <div class="vnav-item" (click)="onSelectMenu('/')" (click)="onToggleActiveMenu(0)">
             <span>
@@ -68,7 +67,7 @@
             </span>
             <h3>Requests</h3>
         </div>
-    </div>
+    </div> -->
     <div id="menuSettings" class="vnav-items" [ngClass]="{'active' : isMenuActive[6]}" routerLinkActive="active">
         <div class="vnav-item" (click)="onToggleActiveMenu(6)">
             <span>
@@ -134,7 +133,7 @@
             </li>
         </ul>
     </div>
-    <div id="menuDataPrivacy" class="vnav-items" [ngClass]="{'active' : isMenuActive[7]}" routerLinkActive="active">
+    <!-- <div id="menuDataPrivacy" class="vnav-items" [ngClass]="{'active' : isMenuActive[7]}" routerLinkActive="active">
         <div class="vnav-item" (click)="navigateToPrivacyAgreementInfo()" (click)="onToggleActiveMenu(7)">
             <span>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -158,5 +157,5 @@
             </span>
             <h3>About</h3>
         </div>
-    </div>
+    </div> -->
 </div>
