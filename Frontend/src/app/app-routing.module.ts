@@ -22,7 +22,8 @@ const routes: Routes = [
   { path: 'hostel-types', loadChildren: () => import('./features/hostel-types/hostel-types.module').then(m => m.HostelTypesModule) },
   { path: 'hostels', loadChildren: () => import('./features/hostels/hostels.module').then(m => m.HostelsModule) },
   { path: 'room-types', loadChildren: () => import('./features/room-types/room-types.module').then(m => m.RoomTypesModule) },
-  { path: 'hostel-rooms', loadChildren: () => import('./features/hostel-rooms/hostel-rooms.module').then(m => m.HostelRoomsModule) }
+  { path: 'hostel-rooms', loadChildren: () => import('./features/hostel-rooms/hostel-rooms.module').then(m => m.HostelRoomsModule) },
+  { path: 'students', loadChildren: () => import('./features/students/students.module').then(m => m.StudentsModule) }
 ];
 
 @NgModule({

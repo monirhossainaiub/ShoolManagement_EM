@@ -21,6 +21,9 @@
       <button mat-menu-item [matMenuTriggerFor]="HumanResources">
         Human Resources
       </button>
+      <button mat-menu-item [matMenuTriggerFor]="Student">
+        Students
+      </button>
       <button mat-menu-item [matMenuTriggerFor]="Fees">
         Fees
       </button>
@@ -67,6 +70,14 @@
       </button>
       <button mat-menu-item>
         <a (click)="onSelectMenu('/hostel-rooms')">Hostel Rooms</a>
+      </button>
+    </mat-menu>
+    <mat-menu #Student="matMenu">
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/students')">Students</a>
+      </button>
+      <button mat-menu-item>
+        <a (click)="onSelectMenu('/students/create')">Student Register</a>
       </button>
     </mat-menu>
   </div>
