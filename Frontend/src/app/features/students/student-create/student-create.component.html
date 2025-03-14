@@ -1,1 +1,121 @@
-<p>student-create works!</p>
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Roll Number</mat-label>
+          <input matInput formControlName="roll" type="number" required>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" required>
+        </mat-form-field>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName">
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Gender</mat-label>
+          <mat-select formControlName="gender">
+            <mat-option *ngFor="let gender of genderOptions" [value]="gender">{{ gender }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Date of Birth</mat-label>
+          <input matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth">
+          <mat-datepicker-toggle matIconSuffix [for]="dobPicker"></mat-datepicker-toggle>
+          <mat-datepicker #dobPicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Admission Date</mat-label>
+          <input matInput [matDatepicker]="admissionPicker" formControlName="admissionDate" required>
+          <mat-datepicker-toggle matIconSuffix [for]="admissionPicker"></mat-datepicker-toggle>
+          <mat-datepicker #admissionPicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Mobile Number</mat-label>
+          <input matInput formControlName="mobileNumber">
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email">
+        </mat-form-field>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Blood Group</mat-label>
+          <mat-select formControlName="bloodGroup">
+            <mat-option *ngFor="let bg of bloodGroupOptions" [value]="bg">{{ bg }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Height</mat-label>
+          <input matInput formControlName="height" type="number">
+        </mat-form-field>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Weight</mat-label>
+          <input matInput formControlName="weight" type="number">
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Class</mat-label>
+          <mat-select formControlName="class">
+            <mat-option *ngFor="let c of classList" [value]="c">{{ c }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Department</mat-label>
+          <mat-select formControlName="department">
+            <mat-option *ngFor="let d of departmentList" [value]="d">{{ d }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <!-- <div class="col-md-6">
+        <mat-form-field class="w-100">
+          <mat-label>Attachment</mat-label>
+          <input type="file" (change)="onFileChange($event)">
+        </mat-form-field>
+      </div> -->
+    </div>
+  
+    <button mat-raised-button color="primary" type="submit" [disabled]="!studentForm.valid">Submit</button>
+  </form>
+  
