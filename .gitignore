@@ -45,9 +45,9 @@ Dockerfile
 
 
 #json
-package-lock.json
-tsconfig.json
-tsconfig.base.json
-tsconfig.app.json
-tsconfig.spec.json
+# package-lock.json
+# tsconfig.json
+# tsconfig.base.json
+# tsconfig.app.json
+# tsconfig.spec.json
 .gitignore
