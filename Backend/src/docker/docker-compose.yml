@@ -1,0 +1,50 @@
+# version: '3.8'
+
+# services:
+#   mysql:
+#     image: mysql:8.0 # or any other version
+#     container_name: mysql-container
+#     environment:
+#       MYSQL_ROOT_PASSWORD: rootpassword # Set the root password
+#       MYSQL_DATABASE: mydb # Database name
+#       MYSQL_USER: user # Database user
+#       MYSQL_PASSWORD: password # Database password
+#     ports:
+#       - "3306:3306" # Map MySQL port 3306
+#     volumes:
+#       - mysql_data:/var/lib/mysql # Persist data
+#     networks:
+#       - mysql_network
+
+# volumes:
+#   mysql_data:
+
+# networks:
+#   mysql_network:
+#     driver: bridge
+
+
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0  # or another version
+    container_name: mysql-container
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: mydb  # Database name
+      MYSQL_USER: user  # Database user
+      MYSQL_PASSWORD: password  # Database password
+    ports:
+      - "3306:3306"  # MySQL port
+    volumes:
+      - mysql_data:/var/lib/mysql  # Persist MySQL data
+    networks:
+      - mysql_network
+
+volumes:
+  mysql_data:
+
+networks:
+  mysql_network:
+    driver: bridge
