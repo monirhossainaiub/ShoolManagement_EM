@@ -16,12 +16,12 @@ yarn-error.log*
 .DS_Store
 
 # Sequelize
-sequelize-cli-config.js
-sequelize-cli-config.ts
-database.sqlite
-db.sqlite
-*.sqlite
-*.json
+# sequelize-cli-config.js
+# sequelize-cli-config.ts
+# database.sqlite
+# db.sqlite
+# *.sqlite
+# *.json
 
 # Angular
 # Angular build
@@ -41,3 +41,13 @@ tmp/
 docker-compose.override.yml
 docker-compose.yml
 Dockerfile
+
+
+
+#json
+package-lock.json
+tsconfig.json
+tsconfig.base.json
+tsconfig.app.json
+tsconfig.spec.json
+.gitignore
